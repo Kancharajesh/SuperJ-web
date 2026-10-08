@@ -1,0 +1,127 @@
+tests/wallet.spec.js:7:test.describe("Wallet Page Test Cases", () => {
+tests/wallet.spec.js:26:  test("Verify Wallet page opens and cash balance is visible",
+tests/wallet.spec.js:33:  test("Verify coupons are visible",
+tests/profile.spec.js:6:test.describe("Profile Page Test Cases", () => {
+tests/profile.spec.js:21:  test("Verify profile page is displayed", async () => {
+tests/profile.spec.js:25:  test("Verify profile information is visible", async () => {
+tests/profile.spec.js:29:  test("Verify DID section is visible", async () => {
+tests/profile.spec.js:33:  test("Verify Refer button is visible", async () => {
+tests/profile.spec.js:37:  test("Verify transaction history section is visible", async () => {
+tests/profile.spec.js:41:  test("Verify View All opens transaction details", async () => {
+tests/profile.spec.js:46:  test.skip("Verify logout cancel flow", async () => {
+tests/profile.spec.js:53:  test.skip("Verify logout confirm flow", async () => {
+tests/mobile-wallet.spec.js:6:test.describe("Mobile Wallet Page Test Cases", () => {
+tests/mobile-wallet.spec.js:23:  test("Verify Wallet page opens and cash balance is visible", async () => {
+tests/mobile-wallet.spec.js:27:  test("Verify gift cards are visible", async () => {
+tests/mobile-wallet.spec.js:31:  test("Verify coupons are visible", async () => {
+tests/mobile-login.spec.js:5:test.describe("Mobile Login Test Cases", () => {
+tests/mobile-login.spec.js:26:  test("Verify user successfully logged in mobile view",
+tests/robot-flow.spec.js:5:test("Desktop smoke flow: login, wallet, profile and cancel logout", async ({ page }, testInfo) => {
+tests/welcome.spec.js:5:test.describe("SuperJ Welcome/Login Page", () => {
+tests/welcome.spec.js:13:  test("Verify mobile number input field is visible", async () => {
+tests/welcome.spec.js:17:  test("Verify Request OTP button is visible", async () => {
+tests/welcome.spec.js:21:  test("Verify validation message for empty mobile number", async () => {
+tests/welcome.spec.js:26:  test("Verify validation message for invalid mobile number", async () => {
+tests/welcome.spec.js:32:  test("Verify login with valid OTP", async () => {
+tests/mobile-profile.spec.js:6:test.describe("Mobile Profile Page Test Cases", () => {
+tests/mobile-profile.spec.js:23:  test("Verify profile page is displayed", async () => {
+tests/mobile-profile.spec.js:27:  test("Verify DID banner is visible", async () => {
+tests/mobile-profile.spec.js:31:  test("Verify Refer a friend button is visible", async () => {
+tests/mobile-profile.spec.js:35:  test("Verify personal information section is visible", async () => {
+tests/mobile-profile.spec.js:39:  test("Verify My History opens transaction history", async () => {
+tests/mobile-profile.spec.js:44:  test("Verify logout cancel flow", async () => {
+tests/mobile-profile.spec.js:53:  test.skip("Verify logout confirm flow", async () => {
+tests/api.spec.js:13:test.describe("API calls during a full desktop session", () => {
+tests/api.spec.js:14:  test("Logs every XHR/fetch call from login through Home, Wallet and Profile", async ({
+tests/mobile-api.spec.js:9:test.describe("API calls during a full mobile-web session", () => {
+tests/mobile-api.spec.js:14:  test("Logs every XHR/fetch call from the mobile Start Now -> OTP -> Home flow", async ({
+tests/site/health.spec.js:12:  test(`TC-HLT-01 ${route} loads without JS errors or SuperJ 5xx responses`, async ({ page }) => {
+tests/site/health.spec.js:13:    test.fail(!!KNOWN[route], `${KNOWN[route]}: React hydration error #418 on load`);
+tests/site/health.spec.js:17:      if (res.status() >= 500 && /(^|\.)superj\.app$/.test(new URL(res.url()).hostname)) problems.push(`${res.status()} ${res.url().split("?")[0]}`);
+tests/site/mobile-app.spec.js:9:test.describe("Mobile Home", () => {
+tests/site/mobile-app.spec.js:15:  test("TC-MHOME-01 top bar and bottom nav: profile icon, Home and Wallet", async ({ page }) => {
+tests/site/mobile-app.spec.js:21:  test("TC-MHOME-02 shows referral banner and survey sections", async ({ page }) => {
+tests/site/mobile-app.spec.js:29:  test("TC-MHOME-03 bottom nav Wallet and Home switch pages", async ({ page }) => {
+tests/site/mobile-app.spec.js:36:  test("TC-MHOME-04 Highest Paying opens the See all list with sort options", async ({ page }) => {
+tests/site/mobile-app.spec.js:44:test.describe("Mobile Highest Paying sort", () => {
+tests/site/mobile-app.spec.js:48:    return lines.flatMap((l, i) => (/^\d+ min$/.test(lines[i - 2] || "") && /^\d+$/.test(l) ? [Number(l)] : []));
+tests/site/mobile-app.spec.js:57:    test(`TC-MHOME-05 ${order} orders surveys by reward`, async ({ page }) => {
+tests/site/mobile-app.spec.js:66:test.describe("Mobile Wallet", () => {
+tests/site/mobile-app.spec.js:73:  test("TC-MWAL-01 shows balance, non-zero cash-out minimum and Cash Out", async ({ page }) => {
+tests/site/mobile-app.spec.js:79:  test("TC-MWAL-02 Know more explains gift-card redemption with the same minimum", async ({ page }) => {
+tests/site/mobile-app.spec.js:87:  test("TC-MWAL-03 View all gift cards opens the gift card list", async ({ page }) => {
+tests/site/mobile-app.spec.js:94:  test("TC-MWAL-04 Refer & Earn banner is shown", async ({ page }) => {
+tests/site/mobile-app.spec.js:99:test.describe("Mobile Profile", () => {
+tests/site/mobile-app.spec.js:107:  test("TC-MPRO-01 shows DID banner, referral program, shortcuts and personal info", async ({ page }) => {
+tests/site/mobile-app.spec.js:114:  test("TC-MPRO-02 Track Progress opens the referral FAQ", async ({ page }) => {
+tests/site/mobile-app.spec.js:120:  test("TC-MPRO-03 My History opens history with Transactions and Verifications tabs", async ({ page }) => {
+tests/site/mobile-app.spec.js:128:  test("TC-MPRO-04 Edit opens the edit form with a 100-character optional email (not saved)", async ({ page }) => {
+tests/site/mobile-app.spec.js:137:  test("TC-MPRO-05 Help and Support and Privacy Policy open their pages", async ({ page }) => {
+tests/site/mobile-app.spec.js:147:  test("TC-MPRO-06 Logout asks for confirmation and Cancel keeps the session", async ({ page }) => {
+tests/site/auth.spec.js:11:test.describe("Desktop sign-in", () => {
+tests/site/auth.spec.js:17:  test("TC-AUTH-01 sign-in screen shows heading, +91 prefix, OTP hint and Request OTP", async ({ page }) => {
+tests/site/auth.spec.js:25:  test("TC-AUTH-02 phone field ignores non-digit characters", async ({ page }) => {
+tests/site/auth.spec.js:30:  test("TC-AUTH-03 phone field stops accepting input at its length limit", async ({ page }) => {
+tests/site/auth.spec.js:35:  test("TC-AUTH-04 empty and short numbers show 'Please enter a valid phone number'", async ({ page }) => {
+tests/site/auth.spec.js:45:  test("TC-AUTH-05 OTP screen: number shown, 6 boxes, resend countdown, wrong code rejected", async ({ page }) => {
+tests/site/auth.spec.js:62:test.describe("Protected routes while logged out", () => {
+tests/site/auth.spec.js:64:    test(`TC-AUTH-06 ${route} redirects to sign-in`, async ({ page }) => {
+tests/site/auth.spec.js:71:  test("TC-AUTH-07 /focus-group/discussions and /profile-edit show no user data", async ({ page }) => {
+tests/site/auth.spec.js:81:    test(`TC-AUTH-08 ${route} redirects to sign-in like other routes`, async ({ page }) => {
+tests/site/auth.spec.js:82:      test.fail(true, "BUG-02: logged-out users get the empty app shell instead of the sign-in redirect");
+tests/site/mobile-auth.spec.js:12:test.describe("Mobile sign-in", () => {
+tests/site/mobile-auth.spec.js:18:  test("TC-MAUTH-01 landing shows welcome copy, earning pitch, Download App and Start Now", async ({ page }) => {
+tests/site/mobile-auth.spec.js:26:  test("TC-MAUTH-02 Start Now opens the phone screen", async ({ page }) => {
+tests/site/mobile-auth.spec.js:35:  test("TC-MAUTH-03 empty and short numbers show 'Please enter a valid phone number'", async ({ page }) => {
+tests/site/mobile-auth.spec.js:45:  test("TC-MAUTH-04 phone field ignores letters", async ({ page }) => {
+tests/site/mobile-auth.spec.js:52:  test("TC-MAUTH-05 OTP screen: WhatsApp copy, retry countdown, wrong code rejected, Back", async ({ page }) => {
+tests/site/wallet.spec.js:9:test.describe("Desktop Wallet", () => {
+tests/site/wallet.spec.js:15:  test("TC-WAL-01 wallet balance shows a rupee amount and matching message", async ({ page }) => {
+tests/site/wallet.spec.js:22:  test("TC-WAL-02 cash-out rule shows a non-zero minimum once loaded", async ({ page }) => {
+tests/site/wallet.spec.js:26:  test("TC-WAL-03 Cash Out button is shown and enabled (not clicked)", async ({ page }) => {
+tests/site/wallet.spec.js:30:  test("TC-WAL-04 Know more explains how to withdraw", async ({ page }) => {
+tests/site/wallet.spec.js:36:  test("TC-WAL-08 Know more quotes the same minimum as the cash-out rule", async ({ page }) => {
+tests/site/wallet.spec.js:37:    test.fail(true, "BUG-04: Know more says ₹100 for a gift card; the cash-out rule (and mobile) say ₹250");
+tests/site/wallet.spec.js:46:  test("TC-WAL-05 Sort offers Recently Added and Expiring Soon", async ({ page }) => {
+tests/site/wallet.spec.js:52:  test("TC-WAL-06 See More reveals more gift cards", async ({ page }) => {
+tests/site/wallet.spec.js:59:  test("TC-WAL-07 gift card details show expiry and redemption info, and close", async ({ page }) => {
+tests/site/navigation.spec.js:7:test.describe("Desktop navigation", () => {
+tests/site/navigation.spec.js:13:  test("TC-NAV-01 sidebar lists Home, Wallet, Discussions and Profile", async ({ page }) => {
+tests/site/navigation.spec.js:23:    test(`TC-NAV-02 sidebar ${item} opens ${url.source}`, async ({ page }) => {
+tests/site/navigation.spec.js:31:  test("TC-NAV-03 Copy DID copies the user's full DID", async ({ page, context }) => {
+tests/site/navigation.spec.js:38:  test("TC-NAV-04 Download the App opens a QR code modal that can be closed", async ({ page }) => {
+tests/site/navigation.spec.js:47:  test("TC-NAV-05 /OnBoarding redirects a logged-in user to Home", async ({ page }) => {
+tests/site/navigation.spec.js:52:  test("TC-NAV-06 unknown routes show a not-found page", async ({ page }) => {
+tests/site/navigation.spec.js:53:    test.fail(true, "BUG-03: unknown routes render an empty layout with no 404 message");
+tests/site/profile.spec.js:7:test.describe("Desktop Profile", () => {
+tests/site/profile.spec.js:13:  test("TC-PRO-01 shows the full DID", async ({ page }) => {
+tests/site/profile.spec.js:17:  test("TC-PRO-02 Learn more about DID explains what the DID does", async ({ page }) => {
+tests/site/profile.spec.js:23:  test("TC-PRO-03 Refer a friend offers Copy Link, Email, Messages and WhatsApp", async ({ page }) => {
+tests/site/profile.spec.js:28:  test("TC-PRO-04 shows gender, birth year, city and account creation date", async ({ page }) => {
+tests/site/profile.spec.js:34:  test("TC-PRO-05 Edit opens the edit form with Email ID and Save (not saved)", async ({ page }) => {
+tests/site/profile.spec.js:42:  test("TC-PRO-06 Privacy Policy opens the policy page", async ({ page }) => {
+tests/site/profile.spec.js:48:  test("TC-PRO-07 View All opens the full transaction history", async ({ page }) => {
+tests/site/profile.spec.js:54:  test("TC-PRO-08 Logout asks for confirmation and Cancel keeps the session", async ({ page }) => {
+tests/site/profile.spec.js:64:test.describe("Desktop Help & Support", () => {
+tests/site/profile.spec.js:70:  test("TC-HELP-01 lists six FAQs and expands an answer on click", async ({ page }) => {
+tests/site/profile.spec.js:77:  test("TC-HELP-02 Contact Us opens a 300-character question form (not sent)", async ({ page }) => {
+tests/site/profile.spec.js:87:  test("TC-HELP-03 Terms & Conditions opens jupitermeta.io in a new tab", async ({ page, context }) => {
+tests/site/profile.spec.js:94:test.describe("Desktop Transaction History", () => {
+tests/site/profile.spec.js:102:  test("TC-TXN-01 entries show title, type, reward and date, newest first", async ({ page }) => {
+tests/site/profile.spec.js:110:  test("TC-TXN-02 Show More loads older entries", async ({ page }) => {
+tests/site/discussions.spec.js:9:test.describe("Desktop Discussions", () => {
+tests/site/discussions.spec.js:15:  test("TC-DIS-01 shows Moderator View with Live, Scheduled and New tabs", async ({ page }) => {
+tests/site/discussions.spec.js:20:  test("TC-DIS-02 Live lists discussions with time slot and Start Discussion, or none", async ({ page }) => {
+tests/site/discussions.spec.js:30:  test("TC-DIS-03 Scheduled lists upcoming discussions or an empty-state message", async ({ page }) => {
+tests/site/discussions.spec.js:35:  test("TC-DIS-04 New opens the Create New Discussion form (not submitted)", async ({ page }) => {
+tests/site/discussions.spec.js:47:  test("TC-DIS-05 a live room opens its pre-join lobby with link and device setup", async ({ page }) => {
+tests/site/discussions.spec.js:49:    test.skip(!(await room.count()), "no live room today");
+tests/site/full-website.spec.js:13:test("full website end-to-end journey (desktop, all modules)", async ({ page }) => {
+tests/site/full-website.spec.js:19:    if (res.status() >= 400 && /(^|\.)superj\.app$/.test(host)) {
+tests/site/full-website.spec.js:94:  const unexpected = jsErrors.filter((m) => !/#418|Minified React error #418/.test(m));
+tests/site/home.spec.js:5:test.describe("Desktop Home", () => {
+tests/site/home.spec.js:10:  test("TC-HOME-01 shows the welcome heading and tagline", async ({ page }) => {
+tests/site/home.spec.js:15:  test("TC-HOME-02 survey cards show participants, reward, question count and Start Survey", async ({ page }) => {
+tests/site/home.spec.js:27:  test("TC-HOME-03 Start Survey opens a preview matching the card, with consent notice", async ({ page }) => {
+tests/site/home.spec.js:34:    if (/survey-screen/.test(page.url())) {
+tests/site/home.spec.js:46:  test("TC-HOME-04 /start-survey shows the sponsored study consent page", async ({ page }) => {

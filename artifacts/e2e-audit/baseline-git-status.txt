@@ -1,0 +1,142 @@
+ M .gitignore
+ M README.md
+ M agent/.env.example
+ M agent/.gitignore
+ M agent/README.md
+ M agent/browser-tools.js
+ M agent/index.js
+ M agent/package-lock.json
+ M agent/package.json
+ M agent/run-scheduled.sh
+ T node_modules/.bin/playwright
+ T node_modules/.bin/playwright-core
+ M node_modules/.package-lock.json
+ M node_modules/@playwright/test/README.md
+ M node_modules/@playwright/test/package.json
+ M node_modules/playwright-core/bin/reinstall_chrome_beta_linux.sh
+ M node_modules/playwright-core/bin/reinstall_chrome_beta_mac.sh
+ M node_modules/playwright-core/bin/reinstall_chrome_stable_linux.sh
+ M node_modules/playwright-core/bin/reinstall_chrome_stable_mac.sh
+ M node_modules/playwright-core/bin/reinstall_msedge_beta_linux.sh
+ M node_modules/playwright-core/bin/reinstall_msedge_beta_mac.sh
+ M node_modules/playwright-core/bin/reinstall_msedge_dev_linux.sh
+ M node_modules/playwright-core/bin/reinstall_msedge_dev_mac.sh
+ M node_modules/playwright-core/bin/reinstall_msedge_stable_linux.sh
+ M node_modules/playwright-core/bin/reinstall_msedge_stable_mac.sh
+ M node_modules/playwright-core/browsers.json
+ M node_modules/playwright-core/index.js
+ M node_modules/playwright-core/lib/bootstrap.js
+ M node_modules/playwright-core/lib/coreBundle.js
+ D node_modules/playwright-core/lib/server/deviceDescriptorsSource.json
+ M node_modules/playwright-core/lib/server/electron/loader.js
+ M node_modules/playwright-core/lib/serverRegistry.js
+ M node_modules/playwright-core/lib/serverRegistry.js.LICENSE
+ M node_modules/playwright-core/lib/tools/cli-client/help.json
+ M node_modules/playwright-core/lib/tools/cli-client/minimist.js
+ M node_modules/playwright-core/lib/tools/cli-client/output.js
+ M node_modules/playwright-core/lib/tools/cli-client/program.js
+ M node_modules/playwright-core/lib/tools/cli-client/registry.js
+ M node_modules/playwright-core/lib/tools/cli-client/session.js
+ D node_modules/playwright-core/lib/tools/cli-client/skill/SKILL.md
+ D node_modules/playwright-core/lib/tools/cli-client/skill/references/element-attributes.md
+ D node_modules/playwright-core/lib/tools/cli-client/skill/references/playwright-tests.md
+ D node_modules/playwright-core/lib/tools/cli-client/skill/references/request-mocking.md
+ D node_modules/playwright-core/lib/tools/cli-client/skill/references/running-code.md
+ D node_modules/playwright-core/lib/tools/cli-client/skill/references/session-management.md
+ D node_modules/playwright-core/lib/tools/cli-client/skill/references/spec-driven-testing.md
+ D node_modules/playwright-core/lib/tools/cli-client/skill/references/storage-state.md
+ D node_modules/playwright-core/lib/tools/cli-client/skill/references/test-generation.md
+ D node_modules/playwright-core/lib/tools/cli-client/skill/references/tracing.md
+ D node_modules/playwright-core/lib/tools/cli-client/skill/references/video-recording.md
+ D node_modules/playwright-core/lib/tools/trace/SKILL.md
+ M node_modules/playwright-core/lib/tools/utils/extension.js
+ M node_modules/playwright-core/lib/utilsBundle.js
+ M node_modules/playwright-core/lib/utilsBundle.js.LICENSE
+ D node_modules/playwright-core/lib/vite/dashboard/assets/index-BY2S1tHT.css
+ D node_modules/playwright-core/lib/vite/dashboard/assets/index-DpEq2p62.js
+ M node_modules/playwright-core/lib/vite/dashboard/index.html
+ M node_modules/playwright-core/lib/vite/htmlReport/report.css
+ M node_modules/playwright-core/lib/vite/htmlReport/report.js
+ D node_modules/playwright-core/lib/vite/recorder/assets/codeMirrorModule-BHYmBp6h.js
+ D node_modules/playwright-core/lib/vite/recorder/assets/codeMirrorModule-DYBRYzYX.css
+ D node_modules/playwright-core/lib/vite/recorder/assets/index-4ZiSSCmn.css
+ D node_modules/playwright-core/lib/vite/recorder/assets/index-DA10QRaq.js
+ M node_modules/playwright-core/lib/vite/recorder/index.html
+ D node_modules/playwright-core/lib/vite/traceViewer/assets/codeMirrorModule-Ds_H_9Yq.js
+ D node_modules/playwright-core/lib/vite/traceViewer/assets/defaultSettingsView-D31xz8zv.js
+ D node_modules/playwright-core/lib/vite/traceViewer/assets/urlMatch-BYQrIQwR.js
+ D node_modules/playwright-core/lib/vite/traceViewer/assets/xtermModule-CsJ4vdCR.js
+ D node_modules/playwright-core/lib/vite/traceViewer/codeMirrorModule.DYBRYzYX.css
+ D node_modules/playwright-core/lib/vite/traceViewer/defaultSettingsView.BDKsFU3c.css
+ D node_modules/playwright-core/lib/vite/traceViewer/index.BCnMPevh.js
+ D node_modules/playwright-core/lib/vite/traceViewer/index.CzXZzn5A.css
+ M node_modules/playwright-core/lib/vite/traceViewer/index.html
+ M node_modules/playwright-core/lib/vite/traceViewer/snapshot.html
+ D node_modules/playwright-core/lib/vite/traceViewer/snapshot.v8KI4P3m.js
+ M node_modules/playwright-core/lib/vite/traceViewer/sw.bundle.js
+ D node_modules/playwright-core/lib/vite/traceViewer/uiMode.Btcz36p_.css
+ D node_modules/playwright-core/lib/vite/traceViewer/uiMode.C2Efnu2P.js
+ M node_modules/playwright-core/lib/vite/traceViewer/uiMode.html
+ D node_modules/playwright-core/lib/vite/traceViewer/xtermModule.DYP7pi_n.css
+ M node_modules/playwright-core/lib/xdg-open
+ M node_modules/playwright-core/package.json
+ M node_modules/playwright-core/types/protocol.d.ts
+ M node_modules/playwright-core/types/structs.d.ts
+ M node_modules/playwright-core/types/types.d.ts
+ M node_modules/playwright/README.md
+ M node_modules/playwright/lib/agents/copilot-setup-steps.yml
+ M node_modules/playwright/lib/agents/generateAgents.js
+ M node_modules/playwright/lib/cli/reportActions.js
+ M node_modules/playwright/lib/cli/testActions.js
+ M node_modules/playwright/lib/common/index.js
+ M node_modules/playwright/lib/common/index.js.txt
+ M node_modules/playwright/lib/errorContext.js
+ M node_modules/playwright/lib/index.js
+ M node_modules/playwright/lib/loader/loaderProcessEntry.js
+ M node_modules/playwright/lib/matchers/expect.js
+ M node_modules/playwright/lib/matchers/expect.js.LICENSE
+ M node_modules/playwright/lib/matchers/expect.js.txt
+ M node_modules/playwright/lib/mcp/test/browserBackend.js
+ M node_modules/playwright/lib/mcp/test/testContext.js
+ M node_modules/playwright/lib/program.js
+ M node_modules/playwright/lib/runner/index.js
+ M node_modules/playwright/lib/runner/index.js.txt
+ M node_modules/playwright/lib/transform/babelBundle.js
+ M node_modules/playwright/lib/transform/babelBundle.js.LICENSE
+ M node_modules/playwright/lib/transform/babelBundle.js.txt
+ M node_modules/playwright/lib/transform/esmLoader.js
+ M node_modules/playwright/lib/transform/esmLoader.js.LICENSE
+ M node_modules/playwright/lib/transform/esmLoader.js.txt
+ M node_modules/playwright/lib/util.js
+ M node_modules/playwright/lib/worker/workerProcessEntry.js
+ M node_modules/playwright/lib/worker/workerProcessEntry.js.txt
+ M node_modules/playwright/package.json
+ M node_modules/playwright/types/test.d.ts
+ M node_modules/playwright/types/testReporter.d.ts
+ M package-lock.json
+ M package.json
+ M pages/Mobile_login.js
+ M pages/Mobile_profile.js
+ M pages/Mobile_wallet.js
+ M pages/Profile.js
+ M pages/Wallet.js
+ M pages/WelcomePage.js
+ M playwright-report/index.html
+ M playwright.config.js
+?? .claude/
+?? .codex/
+?? .mcp.json
+?? TEST_CASES.md
+?? agent/mcp.example.json
+?? agent/mcp.js
+?? agent/providers/
+?? agent/qa-auto-heal.js
+?? agent/robot.js
+?? agent/tests/
+?? artifacts/
+?? specs/
+?? tests/robot-flow.spec.js
+?? tests/seed.spec.ts
+?? tests/setup/
+?? tests/site/
+?? utils/ui.js

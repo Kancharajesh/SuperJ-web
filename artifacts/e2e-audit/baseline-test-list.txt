@@ -1,0 +1,117 @@
+◇ injected env (3) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+Listing tests:
+  [desktop-chrome] › api.spec.js:14:7 › API calls during a full desktop session › Logs every XHR/fetch call from login through Home, Wallet and Profile
+  [desktop-chrome] › profile.spec.js:21:7 › Profile Page Test Cases › Verify profile page is displayed
+  [desktop-chrome] › profile.spec.js:25:7 › Profile Page Test Cases › Verify profile information is visible
+  [desktop-chrome] › profile.spec.js:29:7 › Profile Page Test Cases › Verify DID section is visible
+  [desktop-chrome] › profile.spec.js:33:7 › Profile Page Test Cases › Verify Refer button is visible
+  [desktop-chrome] › profile.spec.js:37:7 › Profile Page Test Cases › Verify transaction history section is visible
+  [desktop-chrome] › profile.spec.js:41:7 › Profile Page Test Cases › Verify View All opens transaction details
+  [desktop-chrome] › profile.spec.js:46:8 › Profile Page Test Cases › Verify logout cancel flow
+  [desktop-chrome] › profile.spec.js:53:8 › Profile Page Test Cases › Verify logout confirm flow
+  [desktop-chrome] › robot-flow.spec.js:5:5 › Desktop smoke flow: login, wallet, profile and cancel logout
+  [desktop-chrome] › wallet.spec.js:26:7 › Wallet Page Test Cases › Verify Wallet page opens and cash balance is visible
+  [desktop-chrome] › wallet.spec.js:33:7 › Wallet Page Test Cases › Verify coupons are visible
+  [desktop-chrome] › welcome.spec.js:13:7 › SuperJ Welcome/Login Page › Verify mobile number input field is visible
+  [desktop-chrome] › welcome.spec.js:17:7 › SuperJ Welcome/Login Page › Verify Request OTP button is visible
+  [desktop-chrome] › welcome.spec.js:21:7 › SuperJ Welcome/Login Page › Verify validation message for empty mobile number
+  [desktop-chrome] › welcome.spec.js:26:7 › SuperJ Welcome/Login Page › Verify validation message for invalid mobile number
+  [desktop-chrome] › welcome.spec.js:32:7 › SuperJ Welcome/Login Page › Verify login with valid OTP
+  [mobile-chrome] › mobile-api.spec.js:14:7 › API calls during a full mobile-web session › Logs every XHR/fetch call from the mobile Start Now -> OTP -> Home flow
+  [mobile-chrome] › mobile-login.spec.js:26:7 › Mobile Login Test Cases › Verify user successfully logged in mobile view
+  [mobile-chrome] › mobile-profile.spec.js:23:7 › Mobile Profile Page Test Cases › Verify profile page is displayed
+  [mobile-chrome] › mobile-profile.spec.js:27:7 › Mobile Profile Page Test Cases › Verify DID banner is visible
+  [mobile-chrome] › mobile-profile.spec.js:31:7 › Mobile Profile Page Test Cases › Verify Refer a friend button is visible
+  [mobile-chrome] › mobile-profile.spec.js:35:7 › Mobile Profile Page Test Cases › Verify personal information section is visible
+  [mobile-chrome] › mobile-profile.spec.js:39:7 › Mobile Profile Page Test Cases › Verify My History opens transaction history
+  [mobile-chrome] › mobile-profile.spec.js:44:7 › Mobile Profile Page Test Cases › Verify logout cancel flow
+  [mobile-chrome] › mobile-profile.spec.js:53:8 › Mobile Profile Page Test Cases › Verify logout confirm flow
+  [mobile-chrome] › mobile-wallet.spec.js:23:7 › Mobile Wallet Page Test Cases › Verify Wallet page opens and cash balance is visible
+  [mobile-chrome] › mobile-wallet.spec.js:27:7 › Mobile Wallet Page Test Cases › Verify gift cards are visible
+  [mobile-chrome] › mobile-wallet.spec.js:31:7 › Mobile Wallet Page Test Cases › Verify coupons are visible
+  [setup] › setup/auth.setup.js:10:6 › log in on desktop
+  [setup] › setup/auth.setup.js:21:6 › log in on mobile
+  [desktop-site] › seed.spec.ts:4:7 › Test group › seed
+  [desktop-site] › site/auth.spec.js:17:7 › Desktop sign-in › TC-AUTH-01 sign-in screen shows heading, +91 prefix, OTP hint and Request OTP
+  [desktop-site] › site/auth.spec.js:25:7 › Desktop sign-in › TC-AUTH-02 phone field ignores non-digit characters
+  [desktop-site] › site/auth.spec.js:30:7 › Desktop sign-in › TC-AUTH-03 phone field stops accepting input at its length limit
+  [desktop-site] › site/auth.spec.js:35:7 › Desktop sign-in › TC-AUTH-04 empty and short numbers show 'Please enter a valid phone number'
+  [desktop-site] › site/auth.spec.js:45:7 › Desktop sign-in › TC-AUTH-05 OTP screen: number shown, 6 boxes, resend countdown, wrong code rejected
+  [desktop-site] › site/auth.spec.js:64:9 › Protected routes while logged out › TC-AUTH-06 /Home redirects to sign-in
+  [desktop-site] › site/auth.spec.js:64:9 › Protected routes while logged out › TC-AUTH-06 /rewards redirects to sign-in
+  [desktop-site] › site/auth.spec.js:64:9 › Protected routes while logged out › TC-AUTH-06 /profile redirects to sign-in
+  [desktop-site] › site/auth.spec.js:64:9 › Protected routes while logged out › TC-AUTH-06 /transaction-history redirects to sign-in
+  [desktop-site] › site/auth.spec.js:71:7 › Protected routes while logged out › TC-AUTH-07 /focus-group/discussions and /profile-edit show no user data
+  [desktop-site] › site/auth.spec.js:81:9 › Protected routes while logged out › TC-AUTH-08 /focus-group/discussions redirects to sign-in like other routes
+  [desktop-site] › site/auth.spec.js:81:9 › Protected routes while logged out › TC-AUTH-08 /profile-edit redirects to sign-in like other routes
+  [desktop-site] › site/discussions.spec.js:15:7 › Desktop Discussions › TC-DIS-01 shows Moderator View with Live, Scheduled and New tabs
+  [desktop-site] › site/discussions.spec.js:20:7 › Desktop Discussions › TC-DIS-02 Live lists discussions with time slot and Start Discussion, or none
+  [desktop-site] › site/discussions.spec.js:30:7 › Desktop Discussions › TC-DIS-03 Scheduled lists upcoming discussions or an empty-state message
+  [desktop-site] › site/discussions.spec.js:35:7 › Desktop Discussions › TC-DIS-04 New opens the Create New Discussion form (not submitted)
+  [desktop-site] › site/discussions.spec.js:47:7 › Desktop Discussions › TC-DIS-05 a live room opens its pre-join lobby with link and device setup
+  [desktop-site] › site/full-website.spec.js:13:5 › full website end-to-end journey (desktop, all modules)
+  [desktop-site] › site/health.spec.js:12:7 › TC-HLT-01 /Home loads without JS errors or SuperJ 5xx responses
+  [desktop-site] › site/health.spec.js:12:7 › TC-HLT-01 /rewards loads without JS errors or SuperJ 5xx responses
+  [desktop-site] › site/health.spec.js:12:7 › TC-HLT-01 /focus-group/discussions loads without JS errors or SuperJ 5xx responses
+  [desktop-site] › site/health.spec.js:12:7 › TC-HLT-01 /profile loads without JS errors or SuperJ 5xx responses
+  [desktop-site] › site/health.spec.js:12:7 › TC-HLT-01 /transaction-history loads without JS errors or SuperJ 5xx responses
+  [desktop-site] › site/health.spec.js:12:7 › TC-HLT-01 /help-support loads without JS errors or SuperJ 5xx responses
+  [desktop-site] › site/health.spec.js:12:7 › TC-HLT-01 /privacy-policy-sj loads without JS errors or SuperJ 5xx responses
+  [desktop-site] › site/health.spec.js:12:7 › TC-HLT-01 /profile-edit loads without JS errors or SuperJ 5xx responses
+  [desktop-site] › site/home.spec.js:10:7 › Desktop Home › TC-HOME-01 shows the welcome heading and tagline
+  [desktop-site] › site/home.spec.js:15:7 › Desktop Home › TC-HOME-02 survey cards show participants, reward, question count and Start Survey
+  [desktop-site] › site/home.spec.js:27:7 › Desktop Home › TC-HOME-03 Start Survey opens a preview matching the card, with consent notice
+  [desktop-site] › site/home.spec.js:46:7 › Desktop Home › TC-HOME-04 /start-survey shows the sponsored study consent page
+  [desktop-site] › site/navigation.spec.js:13:7 › Desktop navigation › TC-NAV-01 sidebar lists Home, Wallet, Discussions and Profile
+  [desktop-site] › site/navigation.spec.js:23:9 › Desktop navigation › TC-NAV-02 sidebar Wallet opens \/rewards$
+  [desktop-site] › site/navigation.spec.js:23:9 › Desktop navigation › TC-NAV-02 sidebar Discussions opens \/focus-group\/discussions$
+  [desktop-site] › site/navigation.spec.js:23:9 › Desktop navigation › TC-NAV-02 sidebar Profile opens \/profile$
+  [desktop-site] › site/navigation.spec.js:23:9 › Desktop navigation › TC-NAV-02 sidebar Home opens \/Home$
+  [desktop-site] › site/navigation.spec.js:31:7 › Desktop navigation › TC-NAV-03 Copy DID copies the user's full DID
+  [desktop-site] › site/navigation.spec.js:38:7 › Desktop navigation › TC-NAV-04 Download the App opens a QR code modal that can be closed
+  [desktop-site] › site/navigation.spec.js:47:7 › Desktop navigation › TC-NAV-05 /OnBoarding redirects a logged-in user to Home
+  [desktop-site] › site/navigation.spec.js:52:7 › Desktop navigation › TC-NAV-06 unknown routes show a not-found page
+  [desktop-site] › site/profile.spec.js:13:7 › Desktop Profile › TC-PRO-01 shows the full DID
+  [desktop-site] › site/profile.spec.js:17:7 › Desktop Profile › TC-PRO-02 Learn more about DID explains what the DID does
+  [desktop-site] › site/profile.spec.js:23:7 › Desktop Profile › TC-PRO-03 Refer a friend offers Copy Link, Email, Messages and WhatsApp
+  [desktop-site] › site/profile.spec.js:28:7 › Desktop Profile › TC-PRO-04 shows gender, birth year, city and account creation date
+  [desktop-site] › site/profile.spec.js:34:7 › Desktop Profile › TC-PRO-05 Edit opens the edit form with Email ID and Save (not saved)
+  [desktop-site] › site/profile.spec.js:42:7 › Desktop Profile › TC-PRO-06 Privacy Policy opens the policy page
+  [desktop-site] › site/profile.spec.js:48:7 › Desktop Profile › TC-PRO-07 View All opens the full transaction history
+  [desktop-site] › site/profile.spec.js:54:7 › Desktop Profile › TC-PRO-08 Logout asks for confirmation and Cancel keeps the session
+  [desktop-site] › site/profile.spec.js:70:7 › Desktop Help & Support › TC-HELP-01 lists six FAQs and expands an answer on click
+  [desktop-site] › site/profile.spec.js:77:7 › Desktop Help & Support › TC-HELP-02 Contact Us opens a 300-character question form (not sent)
+  [desktop-site] › site/profile.spec.js:87:7 › Desktop Help & Support › TC-HELP-03 Terms & Conditions opens jupitermeta.io in a new tab
+  [desktop-site] › site/profile.spec.js:102:7 › Desktop Transaction History › TC-TXN-01 entries show title, type, reward and date, newest first
+  [desktop-site] › site/profile.spec.js:110:7 › Desktop Transaction History › TC-TXN-02 Show More loads older entries
+  [desktop-site] › site/wallet.spec.js:15:7 › Desktop Wallet › TC-WAL-01 wallet balance shows a rupee amount and matching message
+  [desktop-site] › site/wallet.spec.js:22:7 › Desktop Wallet › TC-WAL-02 cash-out rule shows a non-zero minimum once loaded
+  [desktop-site] › site/wallet.spec.js:26:7 › Desktop Wallet › TC-WAL-03 Cash Out button is shown and enabled (not clicked)
+  [desktop-site] › site/wallet.spec.js:30:7 › Desktop Wallet › TC-WAL-04 Know more explains how to withdraw
+  [desktop-site] › site/wallet.spec.js:36:7 › Desktop Wallet › TC-WAL-08 Know more quotes the same minimum as the cash-out rule
+  [desktop-site] › site/wallet.spec.js:46:7 › Desktop Wallet › TC-WAL-05 Sort offers Recently Added and Expiring Soon
+  [desktop-site] › site/wallet.spec.js:52:7 › Desktop Wallet › TC-WAL-06 See More reveals more gift cards
+  [desktop-site] › site/wallet.spec.js:59:7 › Desktop Wallet › TC-WAL-07 gift card details show expiry and redemption info, and close
+  [mobile-site] › site/mobile-app.spec.js:15:7 › Mobile Home › TC-MHOME-01 top bar and bottom nav: profile icon, Home and Wallet
+  [mobile-site] › site/mobile-app.spec.js:21:7 › Mobile Home › TC-MHOME-02 shows referral banner and survey sections
+  [mobile-site] › site/mobile-app.spec.js:29:7 › Mobile Home › TC-MHOME-03 bottom nav Wallet and Home switch pages
+  [mobile-site] › site/mobile-app.spec.js:36:7 › Mobile Home › TC-MHOME-04 Highest Paying opens the See all list with sort options
+  [mobile-site] › site/mobile-app.spec.js:57:9 › Mobile Highest Paying sort › TC-MHOME-05 High to Low orders surveys by reward
+  [mobile-site] › site/mobile-app.spec.js:57:9 › Mobile Highest Paying sort › TC-MHOME-05 Low to High orders surveys by reward
+  [mobile-site] › site/mobile-app.spec.js:73:7 › Mobile Wallet › TC-MWAL-01 shows balance, non-zero cash-out minimum and Cash Out
+  [mobile-site] › site/mobile-app.spec.js:79:7 › Mobile Wallet › TC-MWAL-02 Know more explains gift-card redemption with the same minimum
+  [mobile-site] › site/mobile-app.spec.js:87:7 › Mobile Wallet › TC-MWAL-03 View all gift cards opens the gift card list
+  [mobile-site] › site/mobile-app.spec.js:94:7 › Mobile Wallet › TC-MWAL-04 Refer & Earn banner is shown
+  [mobile-site] › site/mobile-app.spec.js:107:7 › Mobile Profile › TC-MPRO-01 shows DID banner, referral program, shortcuts and personal info
+  [mobile-site] › site/mobile-app.spec.js:114:7 › Mobile Profile › TC-MPRO-02 Track Progress opens the referral FAQ
+  [mobile-site] › site/mobile-app.spec.js:120:7 › Mobile Profile › TC-MPRO-03 My History opens history with Transactions and Verifications tabs
+  [mobile-site] › site/mobile-app.spec.js:128:7 › Mobile Profile › TC-MPRO-04 Edit opens the edit form with a 100-character optional email (not saved)
+  [mobile-site] › site/mobile-app.spec.js:137:7 › Mobile Profile › TC-MPRO-05 Help and Support and Privacy Policy open their pages
+  [mobile-site] › site/mobile-app.spec.js:147:7 › Mobile Profile › TC-MPRO-06 Logout asks for confirmation and Cancel keeps the session
+  [mobile-site] › site/mobile-auth.spec.js:18:7 › Mobile sign-in › TC-MAUTH-01 landing shows welcome copy, earning pitch, Download App and Start Now
+  [mobile-site] › site/mobile-auth.spec.js:26:7 › Mobile sign-in › TC-MAUTH-02 Start Now opens the phone screen
+  [mobile-site] › site/mobile-auth.spec.js:35:7 › Mobile sign-in › TC-MAUTH-03 empty and short numbers show 'Please enter a valid phone number'
+  [mobile-site] › site/mobile-auth.spec.js:45:7 › Mobile sign-in › TC-MAUTH-04 phone field ignores letters
+  [mobile-site] › site/mobile-auth.spec.js:52:7 › Mobile sign-in › TC-MAUTH-05 OTP screen: WhatsApp copy, retry countdown, wrong code rejected, Back
+Total: 113 tests in 21 files
