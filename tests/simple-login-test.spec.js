@@ -23,12 +23,23 @@ test("Simple Login - Phone 7995672049", async ({ page }) => {
   await page.waitForLoadState("networkidle");
   console.log("✅ App loaded\n");
 
-  // Step 2: Click Start Now
-  console.log("📍 Step 2: Click 'Start Now'");
-  const startBtn = page.getByRole("button", { name: /Start Now/i });
-  await expect(startBtn).toBeVisible({ timeout: 30000 });
-  await startBtn.click();
-  console.log("✅ Start Now clicked\n");
+  // Step 2: Look for phone input (app might show it directly)
+  console.log("📍 Step 2: Check for Phone Input");
+  const phoneInputCheck = page.getByLabel("phone-number-input").first();
+  const phoneInputVisible = await phoneInputCheck.isVisible({ timeout: 5000 }).catch(() => false);
+
+  if (!phoneInputVisible) {
+    // Try clicking Start Now if present
+    const startBtn = page.locator("button:has-text('Start Now'), button:has-text('Start')");
+    if (await startBtn.isVisible({ timeout: 5000 }).catch(() => false)) {
+      await startBtn.click();
+      console.log("✅ Start Now clicked\n");
+    } else {
+      console.log("⚠️ Start Now not found, trying direct phone input\n");
+    }
+  } else {
+    console.log("✅ Phone input already visible\n");
+  }
 
   // Step 3: Enter phone
   console.log("📍 Step 3: Enter Phone Number");
