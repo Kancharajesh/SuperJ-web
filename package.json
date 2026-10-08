@@ -13,6 +13,8 @@
     "test:schedule": "node tests/scheduled-daily-tests.js",
     "test:schedule:9am": "node tests/scheduled-daily-tests.js -- 09:00",
     "test:schedule:6pm": "node tests/scheduled-daily-tests.js -- 18:00",
+    "test:login-only": "playwright test tests/login-only-test.spec.js",
+    "test:login-only:headed": "playwright test tests/login-only-test.spec.js --headed",
     "test:auto-otp": "playwright test tests/automated-flow-with-otp.spec.js",
     "test:auto-otp:headed": "playwright test tests/automated-flow-with-otp.spec.js --headed",
     "test:auto-otp:debug": "playwright test tests/automated-flow-with-otp.spec.js --debug",
