@@ -13,6 +13,8 @@
     "test:schedule": "node tests/scheduled-daily-tests.js",
     "test:schedule:9am": "node tests/scheduled-daily-tests.js -- 09:00",
     "test:schedule:6pm": "node tests/scheduled-daily-tests.js -- 18:00",
+    "test:complete-flow": "playwright test tests/complete-flow-test.spec.js",
+    "test:complete-flow:headed": "playwright test tests/complete-flow-test.spec.js --headed",
     "test:simple-login": "playwright test tests/simple-login-test.spec.js",
     "test:simple-login:headed": "playwright test tests/simple-login-test.spec.js --headed",
     "test:login-only": "playwright test tests/login-only-test.spec.js",
