@@ -4,6 +4,8 @@
  * NO WhatsApp automation, NO Chrome downloads needed!
  * Just enter OTP manually when prompted.
  *
+ * Uses correct selectors from working Mobile_login.js
+ *
  * Usage:
  *   npm run test:simple-login
  */
@@ -23,41 +25,30 @@ test("Simple Login - Phone 7995672049", async ({ page }) => {
   await page.waitForLoadState("networkidle");
   console.log("✅ App loaded\n");
 
-  // Step 2: Look for phone input (app might show it directly)
-  console.log("📍 Step 2: Check for Phone Input");
-  const phoneInputCheck = page.getByLabel("phone-number-input").first();
-  const phoneInputVisible = await phoneInputCheck.isVisible({ timeout: 5000 }).catch(() => false);
-
-  if (!phoneInputVisible) {
-    // Try clicking Start Now if present
-    const startBtn = page.locator("button:has-text('Start Now'), button:has-text('Start')");
-    if (await startBtn.isVisible({ timeout: 5000 }).catch(() => false)) {
-      await startBtn.click();
-      console.log("✅ Start Now clicked\n");
-    } else {
-      console.log("⚠️ Start Now not found, trying direct phone input\n");
-    }
-  } else {
-    console.log("✅ Phone input already visible\n");
-  }
+  // Step 2: Click Start Now
+  console.log("📍 Step 2: Click 'Start Now'");
+  const startBtn = page.locator("//button[normalize-space()='Start Now']");
+  await expect(startBtn).toBeVisible({ timeout: 30000 });
+  await startBtn.click();
+  console.log("✅ Start Now clicked\n");
 
   // Step 3: Enter phone
   console.log("📍 Step 3: Enter Phone Number");
-  const phoneInput = page.getByPlaceholder(/phone|number/i);
+  const phoneInput = page.locator("//input[@placeholder='Phone number']");
   await expect(phoneInput).toBeVisible({ timeout: 10000 });
   await phoneInput.fill(PHONE);
   console.log(`✅ Phone entered: ${PHONE}\n`);
 
   // Step 4: Click Continue
   console.log("📍 Step 4: Click 'Continue' to Request OTP");
-  const continueBtn = page.getByRole("button", { name: /Continue/i });
+  const continueBtn = page.locator("//button[normalize-space()='Continue']");
   await continueBtn.click();
   console.log("✅ OTP requested\n");
 
   // Step 5: Wait for OTP field
   console.log("📍 Step 5: Wait for OTP Screen");
   await page.waitForTimeout(2000);
-  const otpInput = page.getByLabel(/enter.*code|otp/i, { exact: false });
+  const otpInput = page.getByLabel("Enter the 6 digit code");
   await expect(otpInput).toBeVisible({ timeout: 15000 });
   console.log("✅ OTP input field appeared\n");
 
