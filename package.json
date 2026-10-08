@@ -13,6 +13,8 @@
     "test:schedule": "node tests/scheduled-daily-tests.js",
     "test:schedule:9am": "node tests/scheduled-daily-tests.js -- 09:00",
     "test:schedule:6pm": "node tests/scheduled-daily-tests.js -- 18:00",
+    "test:simple-login": "playwright test tests/simple-login-test.spec.js",
+    "test:simple-login:headed": "playwright test tests/simple-login-test.spec.js --headed",
     "test:login-only": "playwright test tests/login-only-test.spec.js",
     "test:login-only:headed": "playwright test tests/login-only-test.spec.js --headed",
     "test:auto-otp": "playwright test tests/automated-flow-with-otp.spec.js",
@@ -36,8 +38,8 @@
     "allure-playwright": "^3.12.2",
     "dotenv": "^17.2.3",
     "playwright": "^1.63.0",
-    "whatsapp-web.js": "^1.25.0",
-    "qrcode-terminal": "^0.12.0"
+    "qrcode-terminal": "^0.12.0",
+    "whatsapp-web.js": "^1.34.7"
   },
   "main": "playwright.config.js",
   "directories": {
