@@ -13,6 +13,10 @@
     "test:schedule": "node tests/scheduled-daily-tests.js",
     "test:schedule:9am": "node tests/scheduled-daily-tests.js -- 09:00",
     "test:schedule:6pm": "node tests/scheduled-daily-tests.js -- 18:00",
+    "test:auto-otp": "playwright test tests/automated-flow-with-otp.spec.js",
+    "test:auto-otp:headed": "playwright test tests/automated-flow-with-otp.spec.js --headed",
+    "test:auto-otp:debug": "playwright test tests/automated-flow-with-otp.spec.js --debug",
+    "whatsapp:setup": "node utils/whatsapp-otp-reader.js",
     "auth": "playwright test --project=setup",
     "codegen": "playwright codegen --load-storage=playwright/.auth/desktop.json https://superj.app/Home",
     "codegen:mobile": "playwright codegen --device=\"Pixel 5\" --load-storage=playwright/.auth/mobile.json https://superj.app/Home",
@@ -28,7 +32,9 @@
     "allure-commandline": "^2.46.1",
     "allure-playwright": "^3.12.2",
     "dotenv": "^17.2.3",
-    "playwright": "^1.63.0"
+    "playwright": "^1.63.0",
+    "whatsapp-web.js": "^1.25.0",
+    "qrcode-terminal": "^0.12.0"
   },
   "main": "playwright.config.js",
   "directories": {
