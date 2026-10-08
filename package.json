@@ -16,6 +16,7 @@
     "test:auto-otp": "playwright test tests/automated-flow-with-otp.spec.js",
     "test:auto-otp:headed": "playwright test tests/automated-flow-with-otp.spec.js --headed",
     "test:auto-otp:debug": "playwright test tests/automated-flow-with-otp.spec.js --debug",
+    "test:verify-phone": "playwright test tests/verify-phone-setup.spec.js",
     "whatsapp:setup": "node utils/whatsapp-otp-reader.js",
     "auth": "playwright test --project=setup",
     "codegen": "playwright codegen --load-storage=playwright/.auth/desktop.json https://superj.app/Home",
