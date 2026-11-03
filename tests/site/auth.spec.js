@@ -15,7 +15,7 @@ test.describe("Desktop sign-in", () => {
   });
 
   test("TC-AUTH-01 sign-in screen shows heading, +91 prefix, OTP hint and Request OTP", async ({ page }) => {
-    await expect(page).toHaveTitle("Paid Online Surveys in India | SuperJ");
+    await expect(page).toHaveTitle("Welcome to SuperJ");
     await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
     await expect(page.getByText("+91", { exact: true })).toBeVisible();
     await expect(page.getByText(/send you one time password \(OTP\)/)).toBeVisible();

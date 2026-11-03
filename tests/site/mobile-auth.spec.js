@@ -16,8 +16,7 @@ test.describe("Mobile sign-in", () => {
   });
 
   test("TC-MAUTH-01 landing shows welcome copy, earning pitch, Download App and Start Now", async ({ page }) => {
-    // The landing title is not a heading element; match its words where they sit.
-    await expect(page.getByText(/Welcome to/).first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Welcome to\s*Super J/ })).toBeVisible();
     await expect(page.getByText(/Answer Surveys & earn upto/)).toBeVisible();
     await expect(page.getByText("₹500 every month!")).toBeVisible();
     await expect(page.getByRole("button", { name: /Download App/ })).toBeVisible();

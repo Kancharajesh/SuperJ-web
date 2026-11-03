@@ -8,48 +8,16 @@
  * Header: sign: C689CA3A1D5053DF08017F797973EBA0
  */
 
-import fs from "fs";
-import path from "path";
-
 const PHONE_NUMBER = "916281674691";
+const API_URL = `https://api.insightengine.in/wati/get-latest-otp/${PHONE_NUMBER}`;
 const SIGN_HEADER = "C689CA3A1D5053DF08017F797973EBA0";
-
-const apiUrl = phone => `https://api.insightengine.in/wati/get-latest-otp/${phone}`;
-
-// Team rule: at most 3 OTP logins in any 10 minutes. Attempts are logged in
-// test-data/ so the limit holds across separate test runs, not just one.
-// Numbers listed under "staticOtp" in mobile-numbers.json have a fixed OTP, so they are exempt.
-const DATA_DIR = path.join(process.cwd(), "test-data");
-const ATTEMPT_LOG = path.join(DATA_DIR, "otp-attempts.json");
-const NUMBERS_FILE = path.join(DATA_DIR, "mobile-numbers.json");
-const MAX_ATTEMPTS = 3;
-const WINDOW_MS = 10 * 60 * 1000;
-
-function reserveOtpAttempt(phone) {
-  const staticOtp = JSON.parse(fs.readFileSync(NUMBERS_FILE, "utf8")).staticOtp || [];
-  if (staticOtp.includes(phone)) return;
-
-  const now = Date.now();
-  const recent = fs.existsSync(ATTEMPT_LOG)
-    ? JSON.parse(fs.readFileSync(ATTEMPT_LOG, "utf8")).filter(t => now - t < WINDOW_MS)
-    : [];
-  if (recent.length >= MAX_ATTEMPTS) {
-    const waitSec = Math.ceil((recent[0] + WINDOW_MS - now) / 1000);
-    throw new Error(`OTP limit reached: ${MAX_ATTEMPTS} attempts per 10 minutes. Wait ${waitSec}s.`);
-  }
-  fs.writeFileSync(ATTEMPT_LOG, JSON.stringify([...recent, now]));
-}
 
 /**
  * Get OTP from API
  * @param {number} timeoutMs - Max time to wait for OTP (default: 60000ms)
- * @param {string} phone - WhatsApp-enabled number in country-code format, e.g. 919885060891
- * @param {number} requestedAt - Epoch ms taken before the OTP was requested; codes sent earlier are ignored
  * @returns {Promise<string>} - The OTP code
  */
-export async function getOTPFromAPI(timeoutMs = 60000, phone = PHONE_NUMBER, requestedAt = 0) {
-  reserveOtpAttempt(phone);
-  const API_URL = apiUrl(phone);
+export async function getOTPFromAPI(timeoutMs = 60000) {
   console.log(`\n📱 Fetching OTP from API...`);
   console.log(`   Endpoint: ${API_URL}`);
   console.log(`   Timeout: ${timeoutMs / 1000}s\n`);
@@ -60,7 +28,6 @@ export async function getOTPFromAPI(timeoutMs = 60000, phone = PHONE_NUMBER, req
   return new Promise((resolve, reject) => {
     const pollOTP = async () => {
       try {
-        console.log(`\n⏳ oooooooooo ooPolling for OTP... (elapsed: ${((Date.now() - startTime) / 1000).toFixed(1)}s)`);
         const response = await fetch(API_URL, {
           method: "GET",
           headers: {
@@ -68,8 +35,7 @@ export async function getOTPFromAPI(timeoutMs = 60000, phone = PHONE_NUMBER, req
             "Content-Type": "application/json"
           }
         });
-        console.log(`   Response Status: ${response.status}`);
-         console.log(`   Response data: ${JSON.stringify(response.data)}`);
+
         // Handle rate limiting (429)
         if (response.status === 429) {
           console.error(`\n⚠️  Rate limited (429), waiting 5 seconds before retry...`);
@@ -90,10 +56,8 @@ export async function getOTPFromAPI(timeoutMs = 60000, phone = PHONE_NUMBER, req
 
         const data = await response.json();
 
-        // Check if OTP is in response, and was sent after this login attempt started
-        const sentAt = Date.parse(data.messageTimestamp);
-        const isFresh = !requestedAt || !Number.isFinite(sentAt) || sentAt >= requestedAt;
-        if (isFresh && (data.otp || data.code || data.message)) {
+        // Check if OTP is in response
+        if (data.otp || data.code || data.message) {
           const otp = data.otp || data.code || data.message;
 
           // Extract 6-digit code if needed

@@ -17,25 +17,14 @@ export PATH="/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 # Claude instead of the free Gemini tier: the free tier's 5 req/min cap was
 # getting hit mid-run (summary step alone used most of it), failing the
 # explorer step before it got started. See agent/README.md.
+export AI_PROVIDER=claude
+
 REPO_ROOT="/Users/rajesh/SuperJ-web"
 AGENT_DIR="$REPO_ROOT/agent"
 LOG_DIR="$AGENT_DIR/run-logs"
 TIMESTAMP="$(date +"%Y-%m-%d_%H-%M")"
 
 mkdir -p "$LOG_DIR"
-
-# Prefer Claude, but only when a key is actually configured (in the
-# environment or agent/.env). Without this check every run since 2026-09-17
-# exited with "Missing ANTHROPIC_API_KEY" before doing anything. Falling back
-# to Gemini keeps the runs alive; expect occasional rate-limit failures on the
-# free tier until ANTHROPIC_API_KEY is added to agent/.env.
-if [ -n "${ANTHROPIC_API_KEY:-}" ] || grep -qE '^ANTHROPIC_API_KEY=.+' "$AGENT_DIR/.env" 2>/dev/null; then
-  export AI_PROVIDER=claude
-else
-  export AI_PROVIDER=gemini
-  echo "[$TIMESTAMP] WARNING: ANTHROPIC_API_KEY not set; falling back to Gemini (free tier may rate-limit). Add the key to agent/.env to use Claude." \
-    | tee -a "$LOG_DIR/agent-$TIMESTAMP.log" >&2
-fi
 
 # Pull BASE_URL / PHONE_NUMBER / OTP_CODES so the explorer step below uses the
 # same test account and origin lock as the existing spec suite.
