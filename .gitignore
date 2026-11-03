@@ -5,3 +5,7 @@ playwright-report/
 playwright/.auth/
 allure-results/
 allure-report/
+.playwright-mcp/
+test-data/otp-attempts.json
+test-data/mobile-numbers.json
+test-data/onboarding-details.json
