@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SuperJ//Survey Test Reminder//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:superj-survey-testing-20261103T101500@local
+DTSTAMP:20261102T095043Z
+DTSTART;TZID=Asia/Kolkata:20261103T101500
+DTEND;TZID=Asia/Kolkata:20261103T103000
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
+SUMMARY:Test SuperJ surveys in desktop and mobile views
+DESCRIPTION:Use the existing SuperJ browser tab. Check survey behavior in
+  desktop and mobile views using sample answers for testing. Record issues.
+  This reminder does not run browser tests automatically.
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Time to test SuperJ surveys in desktop and mobile views.
+END:VALARM
+END:VEVENT
+END:VCALENDAR
