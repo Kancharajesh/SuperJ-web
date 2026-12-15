@@ -8,9 +8,9 @@
  * Authentication: OTP_API_SIGN from local environment.
  */
 
-import fs from "fs";
-import path from "path";
-import dotenv from "dotenv";
+const fs = require("fs");
+const path = require("path");
+const dotenv = require("dotenv");
 
 dotenv.config({ quiet: true });
 
@@ -53,7 +53,7 @@ function reserveOtpAttempt(phone) {
  * @param {number} requestedAt - Epoch ms taken before the OTP was requested; codes sent earlier are ignored
  * @returns {Promise<string>} - The OTP code
  */
-export async function getOTPFromAPI(timeoutMs = 60000, phone = PHONE_NUMBER, requestedAt = 0) {
+async function getOTPFromAPI(timeoutMs = 60000, phone = PHONE_NUMBER, requestedAt = 0) {
   if (!phone || !SIGN_HEADER) {
     throw new Error("Configure OTP_API_PHONE (or supply a phone) and OTP_API_SIGN in your local environment.");
   }
@@ -139,7 +139,7 @@ export async function getOTPFromAPI(timeoutMs = 60000, phone = PHONE_NUMBER, req
 /**
  * Test the API connection
  */
-export async function testAPIConnection() {
+async function testAPIConnection() {
   console.log("\n🔧 Testing OTP API Connection...\n");
 
   try {
@@ -165,6 +165,11 @@ export async function testAPIConnection() {
     return false;
   }
 }
+
+module.exports = {
+  getOTPFromAPI,
+  testAPIConnection,
+};
 
 // Standalone test mode
 if (typeof process !== "undefined" && process.argv[1]?.includes("otp-api-reader")) {

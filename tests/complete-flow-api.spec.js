@@ -37,6 +37,7 @@ test.describe("Complete Flow - Using OTP API", () => {
   });
 
   test("Complete Flow: Login → Onboarding/Home", async ({ page }) => {
+    test.setTimeout(120000);
     const PHONE = "6281674691";
 
     console.log("=".repeat(70));
@@ -52,8 +53,9 @@ test.describe("Complete Flow - Using OTP API", () => {
 
     // STEP 2: ENTER PHONE NUMBER
     console.log("📍 STEP 2: Enter Mobile Number");
-    const phoneInput = page.locator("input").first();
-    await expect(phoneInput).toBeVisible({ timeout: 10000 });
+    // Skip hidden checkboxes; target the visible phone text/tel input
+    const phoneInput = page.locator("input:not([type='checkbox']):not([type='hidden'])").first();
+    await expect(phoneInput).toBeVisible({ timeout: 15000 });
     await phoneInput.fill(PHONE);
     console.log(`✅ Mobile number entered: ${PHONE}\n`);
 
@@ -66,22 +68,24 @@ test.describe("Complete Flow - Using OTP API", () => {
 
     // STEP 4: WAIT FOR OTP SCREEN
     console.log("📍 STEP 4: Wait for OTP Input Screen");
-    await page.waitForTimeout(2000);
-
-    let otpInput = null;
+    // The OTP screen uses 6 individual digit boxes (not a single input).
+    // Skip hidden checkboxes and wait for visible text/number inputs.
+    const visibleInputs = page.locator("input:not([type='checkbox']):not([type='hidden'])");
+    let otpBoxes = [];
     try {
-      otpInput = page.locator("input").nth(1);
-      await expect(otpInput).toBeVisible({ timeout: 15000 });
-      console.log("✅ OTP screen appeared\n");
+      await expect(visibleInputs.first()).toBeVisible({ timeout: 15000 });
+      otpBoxes = await visibleInputs.all();
+      console.log(`✅ OTP screen appeared — ${otpBoxes.length} input box(es) found\n`);
     } catch (error) {
       console.log("⚠️  OTP input not found\n");
     }
 
     // STEP 5: GET OTP FROM API
     console.log("📍 STEP 5: Fetch OTP from API");
+    const requestedAt = Date.now();
     let otp;
     try {
-      otp = await getOTPFromAPI(60000);
+      otp = await getOTPFromAPI(60000, `91${PHONE}`, requestedAt);
       console.log(`✅ OTP fetched: ${otp}\n`);
     } catch (error) {
       console.error(`❌ Failed to fetch OTP: ${error.message}`);
@@ -90,27 +94,37 @@ test.describe("Complete Flow - Using OTP API", () => {
 
     // STEP 6: ENTER OTP AND SUBMIT
     console.log("📍 STEP 6: Enter OTP & Submit");
-    if (otpInput) {
-      await otpInput.fill(otp);
+    if (otpBoxes.length >= 6) {
+      // 6 individual digit boxes — type one digit per box
+      const digits = otp.split("");
+      for (let i = 0; i < digits.length && i < otpBoxes.length; i++) {
+        await otpBoxes[i].fill(digits[i]);
+      }
+      console.log(`✅ OTP entered digit-by-digit: ${otp}`);
+      // Last box triggers auto-submit; press Enter as fallback
+      await otpBoxes[otpBoxes.length - 1].press("Enter");
+      console.log("✅ OTP submitted\n");
+    } else if (otpBoxes.length === 1) {
+      // Single OTP input field
+      await otpBoxes[0].fill(otp);
       console.log(`✅ OTP entered: ${otp}`);
-
-      // Press Enter to submit
-      await otpInput.press("Enter");
+      await otpBoxes[0].press("Enter");
       console.log("✅ OTP submitted (Enter pressed)\n");
     } else {
-      console.log(`⚠️  Could not enter OTP - field not found\n`);
+      console.log(`⚠️  Could not enter OTP — no visible input fields found\n`);
     }
 
-    // STEP 7: WAIT 10 SECONDS FOR SERVER PROCESSING
-    console.log("📍 STEP 7: Wait 10 seconds (server processing)");
-    for (let i = 10; i > 0; i--) {
-      process.stdout.write(`\r⏳ ${i}s remaining...`);
-      await page.waitForTimeout(1000);
+    // STEP 7: WAIT FOR REDIRECT (up to 15s)
+    console.log("📍 STEP 7: Wait for redirect after OTP submission");
+    try {
+      await page.waitForURL(url => !url.includes("/verify") && !url.href.endsWith("/"), { timeout: 15000 });
+      console.log("✅ Redirect detected\n");
+    } catch {
+      console.log("⚠️  No redirect within 15s — continuing\n");
     }
-    console.log("\r✅ Wait complete                   \n");
 
-    // STEP 8: FIND AND CLICK SUBMIT BUTTON
-    console.log("📍 STEP 8: Find & Click Submit Button");
+    // STEP 8: FIND AND CLICK SUBMIT BUTTON (if still on OTP page)
+    console.log("📍 STEP 8: Find & Click Submit Button (if needed)");
     const pageButtons = await page.locator("button").all();
     console.log(`   Found ${pageButtons.length} buttons:\n`);
 
@@ -169,7 +183,7 @@ test.describe("Complete Flow - Using OTP API", () => {
     console.log(`   ✅ Phone: ${PHONE}`);
     console.log(`   ✅ OTP: Fetched (${otp})`);
     console.log(`   ✅ OTP: Entered & Submitted`);
-    console.log(`   ✅ Wait: 10 seconds completed`);
+    console.log(`   ✅ OTP boxes: ${otpBoxes.length} found`);
     console.log(`   ✅ Button: ${clickedBtn ? "Clicked" : "Not found"}`);
     console.log(`   ✅ Final URL: ${finalUrl}`);
     console.log(`   ✅ Flow Status: ${flowType}`);

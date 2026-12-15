@@ -1,0 +1,16 @@
+[mcp_servers.playwright]
+command = "npx"
+args = [
+    "-y",
+    "@playwright/mcp@latest",
+    "--isolated",
+    "--storage-state=playwright/.auth/desktop.json",
+    "--output-dir=test-results/mcp",
+]
+
+[mcp_servers.playwright-test]
+command = "npx"
+args = [
+    "playwright",
+    "run-test-mcp-server",
+]
